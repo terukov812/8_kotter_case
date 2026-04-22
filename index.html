@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кейс «Заполярный гамбит» — 8 этапов Коттера</title>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #1a2540;
+    --mid: #2c3e6b;
+    --accent: #3a6ea5;
+    --accent2: #c0392b;
+    --light: #e8edf4;
+    --white: #ffffff;
+    --green: #27ae60;
+    --red: #c0392b;
+    --yellow: #f39c12;
+    --text: #1a2540;
+    --subtext: #4a5568;
+    --border: #d0dae8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'PT Sans', sans-serif;
+    background: #f0f3f8;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  /* ── SLIDE LAYOUT ───────────────────────────── */
+  .slide {
+    width: 1280px;
+    min-height: 720px;
+    margin: 0 auto 40px;
+    background: var(--white);
+    box-shadow: 0 4px 32px rgba(26,37,64,.13);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    page-break-after: always;
+  }
+
+  /* ── HEADER BAR ─────────────────────────────── */
+  .slide-header {
+    background: var(--dark);
+    color: var(--white);
+    padding: 22px 40px 18px;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .slide-header .label {
+    font-family: 'PT Serif', serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    flex-shrink: 0;
+  }
+  .slide-header .subtitle {
+    font-size: 13px;
+    color: #8fa8c8;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .slide-header .step-pill {
+    margin-left: auto;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+
+  /* ── COVER SLIDE ────────────────────────────── */
+  .cover {
+    background: linear-gradient(135deg, var(--dark) 0%, #0d1729 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -80px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(58,110,165,.3) 0%, transparent 70%);
+  }
+  .cover-body {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    flex: 1;
+  }
+  .cover-left {
+    padding: 48px 40px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--white);
+    position: relative;
+    z-index: 1;
+  }
+  .cover-title {
+    font-family: 'PT Serif', serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .cover-title span { color: #7fb3e0; }
+  .cover-project {
+    font-size: 16px;
+    color: #a0bdd8;
+    margin-bottom: 32px;
+    font-style: italic;
+  }
+  .cover-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cover-fact {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: #c8d9ea;
+  }
+  .cover-fact .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+  .cover-right {
+    background: rgba(255,255,255,.04);
+    border-left: 1px solid rgba(255,255,255,.08);
+    padding: 40px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .cover-right h3 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: #7fb3e0;
+    margin-bottom: 24px;
+    font-weight: 700;
+  }
+  .prereq-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+    color: #dde6f0;
+    font-size: 14px;
+  }
+  .prereq-item .icon {
+    color: var(--accent);
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── KOTTER WHEEL SLIDE ─────────────────────── */
+  .wheel-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 560px 1fr;
+  }
+  .wheel-left {
+    padding: 32px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--light);
+  }
+  .wheel-right {
+    padding: 32px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .wheel-title {
+    font-family: 'PT Serif', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 20px;
+  }
+  .wheel-steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .wheel-step {
+    background: var(--white);
+    border-left: 3px solid var(--accent);
+    padding: 10px 12px;
+    border-radius: 0 6px 6px 0;
+  }
+  .wheel-step .num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  .wheel-step .name {
+    font-size: 13px;
+    color: var(--dark);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-top: 2px;
+  }
+  .wheel-diagram {
+    width: 320px; height: 320px;
+    position: relative;
+  }
+  .wheel-diagram svg { width: 100%; height: 100%; }
+
+  /* ── STEP SLIDES ────────────────────────────── */
+  .step-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .step-col {
+    padding: 28px 32px;
+  }
+  .step-col.good { border-right: 1px solid var(--border); }
+  .step-col-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid;
+  }
+  .step-col.good .step-col-header { border-color: var(--green); }
+  .step-col.miss .step-col-header { border-color: var(--red); }
+  .step-col-header .badge {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .step-col.good .badge { background: #e8f7ee; color: var(--green); }
+  .step-col.miss .badge { background: #fdecea; color: var(--red); }
+  .step-col-header h3 {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  .step-col.good h3 { color: var(--green); }
+  .step-col.miss h3 { color: var(--red); }
+  .step-items { display: flex; flex-direction: column; gap: 12px; }
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .step-item .bullet {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+  .step-col.good .bullet { background: var(--green); }
+  .step-col.miss .bullet { background: var(--red); }
+
+  /* ── DEFINITION BOX ─────────────────────────── */
+  .def-box {
+    background: var(--light);
+    border-left: 4px solid var(--accent);
+    padding: 14px 20px;
+    margin: 0 32px 0;
+    font-size: 13px;
+    color: var(--subtext);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  /* ── SUMMARY SLIDE ──────────────────────────── */
+  .summary-body {
+    flex: 1;
+    padding: 28px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .summary-title {
+    font-family: 'PT Serif', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 16px;
+  }
+  .summary-row {
+    display: grid;
+    grid-template-columns: 32px 1fr 120px 1fr 1fr;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--light);
+    border-radius: 6px;
+    font-size: 13px;
+  }
+  .summary-row.header {
+    background: var(--dark);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  .traffic {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .green { background: var(--green); }
+  .yellow { background: var(--yellow); }
+  .red-dot { background: var(--red); }
+  .summary-row .step-name { font-weight: 700; color: var(--dark); }
+  .summary-row .step-action { color: var(--subtext); font-size: 12px; line-height: 1.4; }
+  .summary-row .step-todo { color: var(--subtext); font-size: 12px; line-height: 1.4; }
+  .footnote {
+    font-size: 11px;
+    color: #8a9ab5;
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  /* ── DISCUSSION SLIDE ───────────────────────── */
+  .disc-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+  }
+  .disc-left {
+    padding: 40px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .disc-title {
+    font-family: 'PT Serif', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .disc-case {
+    font-size: 16px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 32px;
+  }
+  .disc-questions { display: flex; flex-direction: column; gap: 14px; }
+  .disc-q {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .disc-q .qnum {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .disc-right {
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--white);
+  }
+  .disc-right .big-num {
+    font-family: 'PT Serif', serif;
+    font-size: 96px;
+    font-weight: 700;
+    color: #7fb3e0;
+    line-height: 1;
+  }
+  .disc-right .big-label { font-size: 14px; color: #8fa8c8; }
+
+  @media print {
+    body { background: white; }
+    .slide { margin-bottom: 0; box-shadow: none; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 1: DISCUSSION / TITLE
+══════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="label">Кейс «Заполярный гамбит»</span>
+    <span class="subtitle">Управление изменениями</span>
+  </div>
+  <div class="disc-body">
+    <div class="disc-left">
+      <div class="disc-title">В ваших группах обсудите<br>доставшийся вам этап по<br>модели Джона Коттера (1-8)</div>
+      <div class="disc-case">Кейс: Внедрение RTS на строительстве ГНПС «Заполярье»</div>
+      <div class="disc-questions">
+        <div class="disc-q"><div class="qnum">1</div><span>На ваш взгляд, как компания справилась с этим этапом?</span></div>
+        <div class="disc-q"><div class="qnum">2</div><span>Какое действие помогло проектной команде?</span></div>
+        <div class="disc-q"><div class="qnum">3</div><span>Что бы вы еще сделали на этом этапе?</span></div>
+      </div>
+    </div>
+    <div class="disc-right">
+      <div class="big-num">10</div>
+      <div class="big-label">минут на обсуждение</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 2: COVER - COMPANY CONTEXT
+══════════════════════════════════════════════════ -->
+<div class="slide cover" style="min-height:800px;">
+  <div class="slide-header" style="background:rgba(255,255,255,.06); border-bottom:1px solid rgba(255,255,255,.1);">
+    <span class="label" style="color:#fff;">Кейс «Заполярный гамбит»</span>
+    <span class="subtitle" style="color:#7fb3e0;">ГНПС «Заполярье» - Строительство и расширение</span>
+  </div>
+  <div class="cover-body" style="grid-template-columns:1fr 400px;">
+    <div class="cover-left">
+      <div>
+        <div class="cover-title">ГНПС<br><span>«Заполярье»</span></div>
+        <div class="cover-project">Проект: Внедрение системы динамического мониторинга персонала (RTS) на строительстве и расширении Головной нефтеперекачивающей станции за Полярным кругом</div>
+      </div>
+      <div>
+        <div style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#7fb3e0;margin-bottom:14px;font-weight:700;">Контекст объекта</div>
+        <div class="cover-facts">
+          <div class="cover-fact"><div class="dot"></div><span>ГНПС «Заполярье» - ключевой узел магистрального нефтепровода «Заполярье - Пурпе», обеспечивающего транспортировку нефти с месторождений Ямала. Проект расширения включает строительство двух новых насосных агрегатов и резервуарного парка объемом 200 000 м³.</span></div>
+          <div class="cover-fact"><div class="dot"></div><span>На объекте одновременно задействованы <strong style="color:#f8c74f;">1 000 рабочих-вахтовиков</strong>: трубопроводчики, электромонтажники, бетонщики, операторы спецтехники. Вахтовый режим - 60/30, ротация каждые 2 месяца.</span></div>
+          <div class="cover-fact"><div class="dot"></div><span>Условия работы: Полярная ночь с ноября по январь, температуры до -42°C, частые бураны с видимостью менее 20 метров. Строительный сезон жестко ограничен: основные работы - с мая по октябрь, зимой - только монтаж внутри объектов.</span></div>
+          <div class="cover-fact"><div class="dot"></div><span>Срыв сроков ввода в эксплуатацию грозит штрафными санкциями по договору с «Транснефтью» и переносом подключения к трубопроводной системе на следующий сезон. Цена задержки: <strong style="color:#f8c74f;">до 2,4 млрд рублей</strong> потерь и штрафов.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="cover-right">
+      <h3>Предпосылки проекта RTS</h3>
+      <div class="prereq-item"><div class="icon">●</div><span>Непрозрачность перемещений на площадке 48 га: начальники участков не знают, где находятся бригады в условиях метели и полярной ночи</span></div>
+      <div class="prereq-item"><div class="icon">●</div><span>Потери рабочего времени: по оценке ПТО, до 14% смены уходит на нерациональные маршруты и неплановые обогревы в бытовках</span></div>
+      <div class="prereq-item"><div class="icon">●</div><span>Инцидент: экскаватор едва не задел бригаду монтажников при движении задним ходом в условиях нулевой видимости. Разбор показал - никто не знал, что люди работают в этой зоне</span></div>
+      <div class="prereq-item"><div class="icon">●</div><span>Нарастающее отставание от сетевого графика: на 3-м месяце строительства отставание составило 11 рабочих дней</span></div>
+      <div class="prereq-item"><div class="icon">●</div><span>Потенциал RTS: +8% производительности, -50% травматизма в первый год эксплуатации (по данным референс-объектов)</span></div>
+      <div class="prereq-item"><div class="icon">●</div><span>CAPEX на внедрение: ~18 млн рублей на оборудование и интеграцию; срок окупаемости - от 5 месяцев</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 3: KOTTER 8 STEPS OVERVIEW
+══════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="label">8 этапов трансформации Джона Коттера</span>
+    <span class="subtitle">Модель управления изменениями</span>
+  </div>
+  <div class="wheel-body">
+    <div class="wheel-left">
+      <div class="wheel-title">Применение модели Коттера к кейсу «Заполярный гамбит»</div>
+      <div class="wheel-steps">
+        <div class="wheel-step"><div class="num">Этап 1</div><div class="name">Создание ощущения срочности вокруг общей цели (БАЦ)</div></div>
+        <div class="wheel-step"><div class="num">Этап 2</div><div class="name">Формирование группы поддержки</div></div>
+        <div class="wheel-step"><div class="num">Этап 3</div><div class="name">Разработка общего видения и набора инициатив</div></div>
+        <div class="wheel-step"><div class="num">Этап 4</div><div class="name">Коммуникация видения в широкие массы и вовлечение</div></div>
+        <div class="wheel-step"><div class="num">Этап 5</div><div class="name">Ускорение движения за счет устранения барьеров</div></div>
+        <div class="wheel-step"><div class="num">Этап 6</div><div class="name">Празднование видимых быстрых побед</div></div>
+        <div class="wheel-step"><div class="num">Этап 7</div><div class="name">Продолжение усилий. Не останавливаться на достигнутом</div></div>
+        <div class="wheel-step"><div class="num">Этап 8</div><div class="name">Закрепление изменений в культуре и поведении</div></div>
+      </div>
+    </div>
+    <div class="wheel-right">
+      <div class="wheel-diagram">
+        <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+          <!-- Circle segments for 8 steps -->
+          <defs>
+            <filter id="shadow"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity=".15"/></filter>
+          </defs>
+          <!-- BG circle -->
+          <circle cx="160" cy="160" r="140" fill="#e8edf4" filter="url(#shadow)"/>
+          <circle cx="160" cy="160" r="60" fill="#1a2540"/>
+          <!-- 8 segments -->
+          <!-- Step 1: 0deg -->
+          <path d="M160,160 L300,160 A140,140 0 0,1 258.99,258.99 Z" fill="#3a6ea5" opacity=".9"/>
+          <!-- Step 2 -->
+          <path d="M160,160 L258.99,258.99 A140,140 0 0,1 160,300 Z" fill="#2c5f8a" opacity=".9"/>
+          <!-- Step 3 -->
+          <path d="M160,160 L160,300 A140,140 0 0,1 61.01,258.99 Z" fill="#3a6ea5" opacity=".75"/>
+          <!-- Step 4 -->
+          <path d="M160,160 L61.01,258.99 A140,140 0 0,1 20,160 Z" fill="#2c5f8a" opacity=".75"/>
+          <!-- Step 5 -->
+          <path d="M160,160 L20,160 A140,140 0 0,1 61.01,61.01 Z" fill="#3a6ea5" opacity=".6"/>
+          <!-- Step 6 -->
+          <path d="M160,160 L61.01,61.01 A140,140 0 0,1 160,20 Z" fill="#2c5f8a" opacity=".6"/>
+          <!-- Step 7 -->
+          <path d="M160,160 L160,20 A140,140 0 0,1 258.99,61.01 Z" fill="#3a6ea5" opacity=".45"/>
+          <!-- Step 8 -->
+          <path d="M160,160 L258.99,61.01 A140,140 0 0,1 300,160 Z" fill="#2c5f8a" opacity=".45"/>
+          <!-- Dividers -->
+          <line x1="160" y1="160" x2="300" y2="160" stroke="white" stroke-width="1.5"/>
+          <line x1="160" y1="160" x2="258.99" y2="258.99" stroke="white" stroke-width="1.5"/>
+          <line x1="160" y1="160" x2="160" y2="300" stroke="white" stroke-width="1.5"/>
+          <line x1="160" y1="160" x2="61.01" y2="258.99" stroke="white" stroke-width="1.5"/>
+          <line x1="160" y1="160" x2="20" y2="160" stroke="white" stroke-width="1.5"/>
+          <line x1="160" y1="160" x2="61.01" y2="61.01" stroke="white" stroke-width="1.5"/>
+          <line x1="160" y1="160" x2="160" y2="20" stroke="white" stroke-width="1.5"/>
+          <line x1="160" y1="160" x2="258.99" y2="61.01" stroke="white" stroke-width="1.5"/>
+          <!-- Center -->
+          <circle cx="160" cy="160" r="60" fill="#1a2540"/>
+          <text x="160" y="153" text-anchor="middle" fill="white" font-size="11" font-family="PT Sans,sans-serif" font-weight="700">МОДЕЛЬ</text>
+          <text x="160" y="168" text-anchor="middle" fill="#7fb3e0" font-size="11" font-family="PT Sans,sans-serif" font-weight="700">КОТТЕРА</text>
+          <!-- Labels -->
+          <text x="255" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="700" font-family="PT Sans,sans-serif">1</text>
+          <text x="222" y="247" text-anchor="middle" fill="white" font-size="11" font-weight="700" font-family="PT Sans,sans-serif">2</text>
+          <text x="160" y="268" text-anchor="middle" fill="white" font-size="11" font-weight="700" font-family="PT Sans,sans-serif">3</text>
+          <text x="98" y="247" text-anchor="middle" fill="white" font-size="11" font-weight="700" font-family="PT Sans,sans-serif">4</text>
+          <text x="65" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="700" font-family="PT Sans,sans-serif">5</text>
+          <text x="98" y="98" text-anchor="middle" fill="white" font-size="11" font-weight="700" font-family="PT Sans,sans-serif">6</text>
+          <text x="160" y="72" text-anchor="middle" fill="white" font-size="11" font-weight="700" font-family="PT Sans,sans-serif">7</text>
+          <text x="222" y="98" text-anchor="middle" fill="white" font-size="11" font-weight="700" font-family="PT Sans,sans-serif">8</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     STEP 1
+══════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="label">Кейс «Заполярный гамбит»</span>
+    <span class="subtitle">ГНПС «Заполярье» - Внедрение RTS</span>
+    <span class="step-pill">Этап 1</span>
+  </div>
+  <div class="def-box" style="margin:20px 32px 0;">
+    Формирование у сотрудников острого понимания необходимости немедленных изменений через демонстрацию реальных угроз или упущенных возможностей. Цель: убедить минимум 75% менеджмента, что сохранение текущего положения опаснее, чем переход в неизвестность.
+  </div>
+  <div style="padding:6px 32px 0; font-family:'PT Serif',serif; font-size:17px; font-weight:700; color:var(--dark);">1. Создание ощущения срочности вокруг общей цели (БАЦ)</div>
+  <div class="step-body">
+    <div class="step-col good">
+      <div class="step-col-header">
+        <div class="badge">✓</div>
+        <h3>Что сделали хорошо</h3>
+      </div>
+      <div class="step-items">
+        <div class="step-item"><div class="bullet"></div><span>Директор проекта Соколов представил Правлению расчет: каждый день отставания от графика срыва ввода объекта в эксплуатацию = до 8 млн рублей штрафных санкций по договору с «Транснефтью»</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Служба безопасности подготовила отчет с хронологией инцидентов за 6 месяцев: 4 случая опасного сближения кранов с персоналом, рост микротравматизма на 23%</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Привлекли вендора RTS с референс-кейсом: аналогичный объект в Сабетте сократил потери рабочего времени на 11% за первый квартал</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Инцидент с краном использовали как реальный «горящий кейс» на совещании Правления - наглядная демонстрация угрозы без преувеличений</span></div>
+      </div>
+    </div>
+    <div class="step-col miss">
+      <div class="step-col-header">
+        <div class="badge">✕</div>
+        <h3>Что упустили</h3>
+      </div>
+      <div class="step-items">
+        <div class="step-item"><div class="bullet"></div><span>Срочность создали только на уровне Правления и топ-менеджмента. Начальники участков и мастера на площадке не понимали, зачем нужна система, и воспринимали её как очередную «придумку офиса»</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Акцент исключительно на финансовых и плановых рисках. Не была донесена угроза для безопасности каждого конкретного рабочего - аргументация была обращена к руководству, а не к исполнителям</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Вахтовики узнали о проекте за 10 дней до пилотного запуска - через объявление на доске в столовой. Никакого предварительного вовлечения</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     STEP 2
+══════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="label">Кейс «Заполярный гамбит»</span>
+    <span class="subtitle">ГНПС «Заполярье» - Внедрение RTS</span>
+    <span class="step-pill">Этап 2</span>
+  </div>
+  <div class="def-box" style="margin:20px 32px 0;">
+    Создание влиятельной группы лидеров с достаточными полномочиями, экспертизой и доверием для руководства изменениями. Команда должна включать представителей разных уровней и отделов, работающих за пределами традиционной иерархии.
+  </div>
+  <div style="padding:6px 32px 0; font-family:'PT Serif',serif; font-size:17px; font-weight:700; color:var(--dark);">2. Формирование группы поддержки</div>
+  <div class="step-body">
+    <div class="step-col good">
+      <div class="step-col-header">
+        <div class="badge">✓</div>
+        <h3>Что сделали хорошо</h3>
+      </div>
+      <div class="step-items">
+        <div class="step-item"><div class="bullet"></div><span>Создали рабочую группу из 9 человек: директор проекта Соколов (спонсор), главный инженер, IT-директор, руководитель службы охраны труда, представитель HR и вендор RTS</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Назначили выделенного менеджера проекта с опытом цифровых внедрений на промышленных объектах - ранее участвовал в автоматизации на «Ямал СПГ»</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Служба ОТиПБ получила со-лидерскую роль в группе, что добавило весомости проекту в глазах рабочих: «это про нашу безопасность, а не только про слежку»</span></div>
+      </div>
+    </div>
+    <div class="step-col miss">
+      <div class="step-col-header">
+        <div class="badge">✕</div>
+        <h3>Что упустили</h3>
+      </div>
+      <div class="step-items">
+        <div class="step-item"><div class="bullet"></div><span>В группу не включили ни одного начальника участка или бригадира с реальным авторитетом на площадке. Проект выглядел как «управленческий», а не «производственный»</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Профсоюзный комитет вахтовиков не был привлечен на этапе формирования группы. Его представители узнали о проекте позже всех, что спровоцировало их изначально оппозиционную позицию</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Группа подчинялась директору проекта напрямую, минуя HR-блок корпоративного уровня. Решения о биометрии и персональных данных принимались без согласования с юридической службой заказчика - это создало риски на этапе 5</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     STEP 3
+══════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="label">Кейс «Заполярный гамбит»</span>
+    <span class="subtitle">ГНПС «Заполярье» - Внедрение RTS</span>
+    <span class="step-pill">Этап 3</span>
+  </div>
+  <div class="def-box" style="margin:20px 32px 0;">
+    Создание ясной, вдохновляющей и легко коммуницируемой картины будущего, которая выходит за рамки цифр и показывает направление движения организации. Видение должно быть осуществимым и сопровождаться конкретным набором понятных инициатив.
+  </div>
+  <div style="padding:6px 32px 0; font-family:'PT Serif',serif; font-size:17px; font-weight:700; color:var(--dark);">3. Разработка общего видения и набора инициатив</div>
+  <div class="step-body">
+    <div class="step-col good">
+      <div class="step-col-header">
+        <div class="badge">✓</div>
+        <h3>Что сделали хорошо</h3>
+      </div>
+      <div class="step-items">
+        <div class="step-item"><div class="bullet"></div><span>Разработали детальный технический план внедрения с поэтапным развертыванием: сначала 2 пилотных участка (300 человек), затем масштабирование на весь объект</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Просчитали конкретные KPI проекта: снижение потерь рабочего времени на 8%, сокращение инцидентов на 50%, оцифровка маршрутов для оптимизации логистики склада</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Определили набор функций, приоритизированных по ценности: безопасность (антинаезд, опасные зоны) - первая очередь; аналитика производительности - вторая; предиктивный контроль усталости - третья</span></div>
+      </div>
+    </div>
+    <div class="step-col miss">
+      <div class="step-col-header">
+        <div class="badge">✕</div>
+        <h3>Что упустили</h3>
+      </div>
+      <div class="step-items">
+        <div class="step-item"><div class="bullet"></div><span>Вместо вдохновляющего видения - технический регламент на 80 страниц. Ни один мастер не мог объяснить рабочим в двух словах, зачем нужен браслет. Видение было про технологию, а не про людей</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Не сформулировали «версию для рабочего»: «Браслет предупредит тебя о движущемся кране в метель» против «Система собирает UWB-треки для оптимизации сменно-суточных заданий»</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Не включили в набор инициатив план управления сопротивлением и коммуникационную стратегию - предполагалось, что люди примут систему «сами по себе», если объяснить технические параметры</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     STEP 4
+══════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="label">Кейс «Заполярный гамбит»</span>
+    <span class="subtitle">ГНПС «Заполярье» - Внедрение RTS</span>
+    <span class="step-pill">Этап 4</span>
+  </div>
+  <div class="def-box" style="margin:20px 32px 0;">
+    Систематическое распространение видения и стратегии через все доступные каналы коммуникации для получения поддержки сотрудников. Главное: руководители должны быть живыми примерами новой культуры, их действия важнее слов.
+  </div>
+  <div style="padding:6px 32px 0; font-family:'PT Serif',serif; font-size:17px; font-weight:700; color:var(--dark);">4. Коммуникация видения в широкие массы и вовлечение</div>
+  <div class="step-body">
+    <div class="step-col good">
+      <div class="step-col-header">
+        <div class="badge">✓</div>
+        <h3>Что сделали хорошо</h3>
+      </div>
+      <div class="step-items">
+        <div class="step-item"><div class="bullet"></div><span>Директор проекта Соколов лично провел 4 «разъяснительные пятиминутки» в пилотных бригадах прямо на площадке - в спецодежде, в условиях мороза, без переговорных комнат. Это было воспринято как уважение к рабочим</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Разместили на браслетах QR-коды, ведущие на короткое видео (3 мин.) с объяснением на простом языке: «что система видит», «что она не пишет» и «кто имеет доступ к данным»</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Опубликовали «Хартию данных»: документ из 1 страницы о том, что данные RTS не используются для депремирования, не передаются третьим лицам и удаляются через 90 дней</span></div>
+      </div>
+    </div>
+    <div class="step-col miss">
+      <div class="step-col-header">
+        <div class="badge">✕</div>
+        <h3>Что упустили</h3>
+      </div>
+      <div class="step-items">
+        <div class="step-item"><div class="bullet"></div><span>Главный инженер публично дистанцировался от проекта на совещании со смежниками: «Это IT-история, не моя тема». Его позиция моментально разошлась среди начальников участков и подорвала авторитет инициативы</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Использовали менее 30% доступных каналов. Утренние планерки, вахтенные автобусы, бытовки, стенды в столовой - всё это осталось незадействованным. Коммуникация шла только сверху вниз через официальные рассылки</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Не создали «послов проекта» среди авторитетных вахтовиков со стажем. В вахтовой культуре мнение «старослужащего» весит больше любого официального сообщения руководства</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     STEP 5
+══════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="label">Кейс «Заполярный гамбит»</span>
+    <span class="subtitle">ГНПС «Заполярье» - Внедрение RTS</span>
+    <span class="step-pill">Этап 5</span>
+  </div>
+  <div class="def-box" style="margin:20px 32px 0;">
+    Предоставление сотрудникам возможности действовать в соответствии с видением через устранение структурных, системных и человеческих барьеров. Снижение «когнитивной нагрузки» исполнителей для изменения привычного поведения.
+  </div>
+  <div style="padding:6px 32px 0; font-family:'PT Serif',serif; font-size:17px; font-weight:700; color:var(--dark);">5. Ускорение движения за счет устранения барьеров</div>
+  <div class="step-body">
+    <div class="step-col good">
+      <div class="step-col-header">
+        <div class="badge">✓</div>
+        <h3>Что сделали хорошо</h3>
+      </div>
+      <div class="step-items">
+        <div class="step-item"><div class="bullet"></div><span>Организовали в каждой пилотной смене «технического дежурного» из числа самих рабочих (с доплатой 8% к тарифу) - первая линия помощи при неполадках с браслетами прямо на площадке</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Провели серию 30-минутных практических тренингов в бытовках до начала смены: не лекции, а разбор реальных ситуаций «что делать, если браслет запищал при подъеме»</span></div>
+        <div class="step-item"><div class="bullet"></div><span>По итогам первых тепловых карт физически перенесли два склада расходных материалов ближе к основным зонам монтажа, сократив среднее время логистики на 18 минут за смену на бригаду</span></div>
+      </div>
+    </div>
+    <div class="step-col miss">
+      <div class="step-col-header">
+        <div class="badge">✕</div>
+        <h3>Что упустили</h3>
+      </div>
+      <div class="step-items">
+        <div class="step-item"><div class="bullet"></div><span>Техподдержка не работала в ночные смены и в выходные дни. Когда браслеты начали массово «глючить» в первую морозную неделю (-38°C), некому было помочь. Это стало главным источником раздражения и саботажа</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Не изменили систему учета рабочего времени: бригадиры по-прежнему вели бумажные журналы присутствия, хотя RTS давала точные данные. Двойная работа вызывала справедливые вопросы: «Зачем тогда браслет?»</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Юридический вопрос о биометрических данных (пульсоксиметрия) так и не был закрыт до старта пилота. Часть рабочих отказалась подписывать согласие - их пришлось переводить на объекты без RTS, создав административный хаос</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     STEP 6
+══════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="label">Кейс «Заполярный гамбит»</span>
+    <span class="subtitle">ГНПС «Заполярье» - Внедрение RTS</span>
+    <span class="step-pill">Этап 6</span>
+  </div>
+  <div class="def-box" style="margin:20px 32px 0;">
+    Создание видимых, однозначных и значимых успехов в первые 12 месяцев для поддержания импульса изменений и укрепления доверия скептиков. Важно: победы нужно планировать и создавать, а не надеяться на них.
+  </div>
+  <div style="padding:6px 32px 0; font-family:'PT Serif',serif; font-size:17px; font-weight:700; color:var(--dark);">6. Празднование видимых быстрых побед</div>
+  <div class="step-body">
+    <div class="step-col good">
+      <div class="step-col-header">
+        <div class="badge">✓</div>
+        <h3>Что сделали хорошо</h3>
+      </div>
+      <div class="step-items">
+        <div class="step-item"><div class="bullet"></div><span>Через 3 недели пилота система зафиксировала и предотвратила реальный инцидент: браслет предупредил монтажника о движении крана в условиях нулевой видимости. Соколов лично поблагодарил работника на общем построении и зафиксировал это в приказе</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Сняли короткое видео с бригадиром пилотного участка: конкретные слова о том, что бригада стала тратить на 40 минут меньше в смену на хождение за электродами. Распространили в рабочих Telegram-чатах</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Вывесили «доску результатов» на КПП объекта: динамика сокращения инцидентов и прироста выработки в пилотных бригадах относительно остальных. Сравнение мотивировало лучше любых речей</span></div>
+      </div>
+    </div>
+    <div class="step-col miss">
+      <div class="step-col-header">
+        <div class="badge">✕</div>
+        <h3>Что упустили</h3>
+      </div>
+      <div class="step-items">
+        <div class="step-item"><div class="bullet"></div><span>Победы не были переведены в язык рабочих: «снизили LTIR на 0,8» - не говорит ничего монтажнику. Нужны были истории: «В этой смене никто не попал под кран, и мы вышли из дока на 2 дня раньше графика»</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Не предусмотрели материального поощрения пилотных бригад за участие в тестировании. Рабочие чувствовали, что взяли на себя неудобство ради выгоды компании - без личного вознаграждения за первопроходство</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Руководство заказчика («Транснефть») не приехало на площадку для публичного признания успеха пилота. Победа осталась локальной, не получив статуса корпоративного события</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     STEP 7
+══════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="label">Кейс «Заполярный гамбит»</span>
+    <span class="subtitle">ГНПС «Заполярье» - Внедрение RTS</span>
+    <span class="step-pill">Этап 7</span>
+  </div>
+  <div class="def-box" style="margin:20px 32px 0;">
+    Использование завоеванного доверия от первых побед для решения более сложных проблем. Постоянное усиление изменений новыми проектами без объявления преждевременной победы. Критично: не останавливаться после первых улучшений.
+  </div>
+  <div style="padding:6px 32px 0; font-family:'PT Serif',serif; font-size:17px; font-weight:700; color:var(--dark);">7. Продолжение усилий. Не останавливаться на достигнутом</div>
+  <div class="step-body">
+    <div class="step-col good">
+      <div class="step-col-header">
+        <div class="badge">✓</div>
+        <h3>Что сделали хорошо</h3>
+      </div>
+      <div class="step-items">
+        <div class="step-item"><div class="bullet"></div><span>После успешного пилота развернули систему на оставшиеся 850 рабочих за 4 недели, используя бригадиров-участников пилота как инструкторов - принцип «равный обучает равного» дал высокий уровень принятия</span></div>
+        <div class="step-item"><div class="bullet"></div><span>На основе данных о перемещениях запустили второй проект: оптимизация расстановки мобильных обогревателей и бытовок, что сократило время «теплых перерывов» и одновременно снизило число несанкционированных обогревов</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Создали базу лучших практик по итогам пилота: нестандартные решения, предложенные самими рабочими в первые недели, были задокументированы и переданы в следующие волны внедрения</span></div>
+      </div>
+    </div>
+    <div class="step-col miss">
+      <div class="step-col-header">
+        <div class="badge">✕</div>
+        <h3>Что упустили</h3>
+      </div>
+      <div class="step-items">
+        <div class="step-item"><div class="bullet"></div><span>После достижения целевых показателей безопасности директор проекта на совещании Правления сказал: «Система работает, дальше это операционная рутина». Команда начала рассыпаться: ключевой менеджер проекта перешел на другой объект</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Не использовали накопленные данные для более сложных задач: интеграция с системой планирования смен (ERP) была отложена «на потом» и так и не реализована в период стройки</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Предиктивный модуль контроля усталости (ЧСС, индекс утомляемости) был отключен через месяц после массового развертывания из-за жалоб рабочих, и попыток вернуть его функционал в переработанном виде не последовало</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     STEP 8
+══════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="label">Кейс «Заполярный гамбит»</span>
+    <span class="subtitle">ГНПС «Заполярье» - Внедрение RTS</span>
+    <span class="step-pill">Этап 8</span>
+  </div>
+  <div class="def-box" style="margin:20px 32px 0;">
+    Интеграция новых подходов и поведения в культуру компании до того момента, пока они не станут «тем способом, которым мы здесь работаем». Четкая демонстрация связи между новым поведением и улучшением результатов.
+  </div>
+  <div style="padding:6px 32px 0; font-family:'PT Serif',serif; font-size:17px; font-weight:700; color:var(--dark);">8. Закрепление изменений в культуре и поведении</div>
+  <div class="step-body">
+    <div class="step-col good">
+      <div class="step-col-header">
+        <div class="badge">✓</div>
+        <h3>Что сделали хорошо</h3>
+      </div>
+      <div class="step-items">
+        <div class="step-item"><div class="bullet"></div><span>Ввели браслет в стандарт СИЗ (средств индивидуальной защиты) наравне с каской и жилетом: без браслета - нет допуска на площадку. Это сделало ношение системы частью ежедневного ритуала, а не добровольным выбором</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Включили работу с RTS в программу адаптации новых вахтовиков с первого дня: не как отдельный «цифровой» блок, а как часть базового инструктажа по безопасности</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Ежемесячно публиковали на стендах в столовой статистику: «Сколько раз в этом месяце система предотвратила опасное сближение» - конкретные цифры, понятные каждому</span></div>
+      </div>
+    </div>
+    <div class="step-col miss">
+      <div class="step-col-header">
+        <div class="badge">✕</div>
+        <h3>Что упустили</h3>
+      </div>
+      <div class="step-items">
+        <div class="step-item"><div class="bullet"></div><span>Продвижение по карьерной лестнице на объекте по-прежнему не учитывало отношение кандидата к цифровым инструментам. Один из новых начальников участков открыто называл RTS «электронным поводком» при рабочих - и ничего не происходило</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Часть бригадиров негласно сохранила практику «передачи браслетов»: уходя греться сверх норматива, оставляли браслет на механизме. Система фиксировала аномалии, но реакции со стороны надзора не следовало - сигнал был понят как «это допустимо»</span></div>
+        <div class="step-item"><div class="bullet"></div><span>Не были созданы ролевые модели: никто публично не рассказывал, как данные RTS помогли конкретному начальнику участка принять правильное управленческое решение. Система воспринималась как инструмент контроля «сверху», а не как ресурс для самих руководителей</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
